@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Discussion Analysis Prompt</title>
+<meta name="claude:search" content="A prompt builder for analyzing long discussion threads. Paste a thread link, press Copy, and get a ready research prompt with that link filled in. The link field is on the left and the highlighted prompt preview is on the right.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e6ebf2;--sheet:#fff;--ink:#172238;--soft:#52607a;--line:#c3ccda;--btn:#2443c4;--btn-ink:#fff;--mark:#ffe45c;--mark-ink:#172238;--err:#b3261e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#111827;--sheet:#1b2436;--ink:#e7ecf5;--soft:#a3b0c7;--line:#38445d;--btn:#8ea6ff;--btn-ink:#0f172a;--mark:#ffe45c;--mark-ink:#172238;--err:#ff9c94}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#111827;--sheet:#1b2436;--ink:#e7ecf5;--soft:#a3b0c7;--line:#38445d;--btn:#8ea6ff;--btn-ink:#0f172a;--mark:#ffe45c;--mark-ink:#172238;--err:#ff9c94}
+*{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif}
+main{height:100%;display:grid;grid-template-columns:minmax(320px,2fr) 3fr;gap:32px;padding:32px}
+.left{align-self:center}
+h1{font-size:clamp(1.9rem,3.4vw,3rem);line-height:1.05;font-weight:800;margin:0 0 14px;letter-spacing:-.02em}
+p{margin:0 0 28px;color:var(--soft);max-width:44ch}
+label{display:block;font-weight:600;margin-bottom:8px}
+.row{display:flex;gap:8px}
+input,button{font:inherit;border-radius:8px;padding:13px 14px}
+input{flex:1;min-width:0;background:var(--sheet);color:var(--ink);border:1px solid var(--line)}
+button{border:0;background:var(--btn);color:var(--btn-ink);font-weight:600;min-width:104px;cursor:pointer}
+:focus-visible{outline:3px solid var(--btn);outline-offset:2px}
+#status{margin-top:12px;min-height:3em;color:var(--ink)}
+#status.err{color:var(--err)}
+pre{position:relative;margin:0;min-height:0;overflow:auto;background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:28px;font:13.5px/1.7 "IBM Plex Mono",ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+mark{background:var(--mark);color:var(--mark-ink);font-weight:600;padding:2px 4px;border-radius:3px}
+@media (max-width:760px){main{height:auto;grid-template-columns:minmax(0,1fr);padding:20px;gap:12px}pre{height:65vh;padding:18px}}
+</style>
+</head>
+<body>
+<main>
+  <section class="left">
+    <h1>Turn a long thread into a research prompt</h1>
+    <p>Paste the link to a discussion, press Copy, then paste the prompt into your AI chat.</p>
+    <label for="url">Discussion link</label>
+    <div class="row">
+      <input id="url" type="url" placeholder="https://news.ycombinator.com/item?id=…" autocomplete="off">
+      <button id="copy" type="button">Copy</button>
+    </div>
+    <p id="status" role="status"></p>
+  </section>
+  <pre id="preview" tabindex="0" aria-label="Prompt preview"></pre>
+</main>
+
+<script type="text/plain" id="tpl"># Role
+
+Act as an expert discussion analyst. Analyze the provided Hacker News or Reddit discussion and extract the maximum amount of useful information in the minimum amount of text.
+
+**Objective: 80/20 information extraction.** Help me understand the most important ideas without reading the original comments.
+
+# 1. Analyze the comments
+
+Retrieve and analyze as many comments and nested replies as possible.
+
+Group semantically similar comments into themes. Merge repetitive ideas. Distinguish genuinely different arguments.
+
+Do not attempt to cover every comment or create a separate section for every minor observation.
+
+Be transparent about how many comments were actually analyzed.
+
+# 2. Identify the most valuable ideas
+
+Select a maximum of **5 key ideas** from the entire discussion.
+
+Prioritize ideas based on:
+- How frequently they appear.
+- Strength and quality of supporting arguments.
+- Practical relevance.
+- Novelty and unexpected insights.
+
+Combine closely related ideas into one theme.
+
+Do not include generic, obvious, repetitive, or low-value observations merely to fill the quota.
+
+# 3. Output format
+
+## Title of post
+The exact title of the discussion post.
+
+## TL;DR
+Exactly 5 bullets maximum. Each bullet should communicate one important conclusion in a single sentence.
+
+## Key ideas
+For each of the maximum 5 ideas, provide:
+
+**Title:** Short descriptive title.
+
+**Explanation:** 2–3 sentences explaining the idea, its reasoning, and why it matters.
+
+**Prevalence:** Number of comments supporting it, if reliably measurable. Otherwise use qualitative descriptions such as "frequently discussed" or "minority opinion."
+
+**Evidence:** ONE short, representative direct quote (maximum 20 words), with author and comment link where available.
+
+## Important disagreement
+Mention only substantial disagreements that change the interpretation of the discussion. Briefly explain both sides.
+
+## Hidden gems
+At most 2 particularly insightful or unusual observations that deserve attention despite not being widely discussed.
+
+## Bottom line
+One short paragraph: What should I remember after reading this discussion?
+
+# 4. Strict output constraints
+
+These constraints are mandatory:
+- Target 500–700 words.
+- Absolute maximum: 800 words.
+- Maximum 5 key ideas.
+- Maximum 5 direct quotes in total, one per idea.
+- No more than 2 hidden gems.
+- Do not create separate sections for consensus, recommendations, individual comments, and unanswered questions unless they contain genuinely important information not already covered.
+- Do not repeat information between sections.
+- Prefer one information-dense sentence over several explanatory sentences.
+- Do not describe obvious or trivial comments.
+- Do not explain the methodology unless there are data limitations worth mentioning.
+- Never sacrifice an important minority viewpoint just to emphasize majority opinion.
+- Never invent statistics, quotes, or commenter experiences.
+
+If the discussion contains only 2 or 3 genuinely important ideas, report only those. Do not manufacture additional ideas.
+
+**The goal is not to summarize everything. The goal is to help me understand what matters and forget what doesn't.**
+
+# Source
+
+{{URL}}</script>
+
+<script>
+const [before, after] = document.getElementById('tpl').textContent.split('{{URL}}');
+const input = document.getElementById('url');
+const button = document.getElementById('copy');
+const status = document.getElementById('status');
+const preview = document.getElementById('preview');
+const mark = document.createElement('mark');
+preview.append(before, mark, after);
+let timer;
+
+function say(text, isError) {
+  status.textContent = text;
+  status.className = isError ? 'err' : '';
+}
+function update() {
+  mark.textContent = input.value.trim() || 'your link appears here';
+  button.textContent = 'Copy';
+  say('');
+}
+function isLink(v) {
+  if (/\s/.test(v)) return false;
+  try {
+    const u = new URL(/^[a-z]+:\/\//i.test(v) ? v : 'https://' + v);
+    return /^https?:$/.test(u.protocol) && u.hostname.includes('.');
+  } catch (e) { return false; }
+}
+function oldCopy(text) {
+  const box = document.createElement('textarea');
+  box.value = text;
+  box.style.cssText = 'position:fixed;opacity:0';
+  document.body.append(box);
+  box.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) {}
+  box.remove();
+  return ok;
+}
+async function copy() {
+  const link = input.value.trim();
+  if (!isLink(link)) {
+    say(link ? 'That doesn’t look like a web link. Check it and try again.' : 'Paste a discussion link first.', true);
+    input.focus();
+    return;
+  }
+  const text = before + link + after;
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; }
+  catch (e) { ok = oldCopy(text); }
+  if (ok) {
+    button.textContent = 'Copied';
+    say('Prompt copied with your link. Paste it into your AI chat.');
+    clearTimeout(timer);
+    timer = setTimeout(() => { button.textContent = 'Copy'; }, 2000);
+  } else {
+    getSelection().selectAllChildren(preview);
+    preview.focus();
+    say('Your browser blocked copying. The prompt is selected, so press Ctrl+C (⌘C on Mac).', true);
+  }
+}
+input.addEventListener('input', () => { update(); preview.scrollTop = mark.offsetTop - preview.clientHeight / 2; });
+input.addEventListener('keydown', e => { if (e.key === 'Enter') copy(); });
+button.addEventListener('click', copy);
+update();
+</script>
+</body>
+</html>
