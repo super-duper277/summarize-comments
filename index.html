@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Discussion Analysis Prompt</title>
 <meta name="claude:search" content="A prompt builder for analyzing long discussion threads. Paste a thread link, press Copy, and get a ready research prompt with that link filled in. The link field is on the left and the highlighted prompt preview is on the right.">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#e6ebf2;--sheet:#fff;--ink:#172238;--soft:#52607a;--line:#c3ccda;--btn:#2443c4;--btn-ink:#fff;--mark:#ffe45c;--mark-ink:#172238;--err:#b3261e;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -13,7 +12,7 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 :root[data-theme="dark"]{color-scheme:dark;--bg:#111827;--sheet:#1b2436;--ink:#e7ecf5;--soft:#a3b0c7;--line:#38445d;--btn:#8ea6ff;--btn-ink:#0f172a;--mark:#ffe45c;--mark-ink:#172238;--err:#ff9c94}
 *{box-sizing:border-box}
 html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
-body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif}
+body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
 main{height:100%;display:grid;grid-template-columns:minmax(320px,2fr) 3fr;gap:32px;padding:32px}
 .left{align-self:center}
 h1{font-size:clamp(1.9rem,3.4vw,3rem);line-height:1.05;font-weight:800;margin:0 0 14px;letter-spacing:-.02em}
@@ -26,7 +25,7 @@ button{border:0;background:var(--btn);color:var(--btn-ink);font-weight:600;min-w
 :focus-visible{outline:3px solid var(--btn);outline-offset:2px}
 #status{margin-top:12px;min-height:3em;color:var(--ink)}
 #status.err{color:var(--err)}
-pre{position:relative;margin:0;min-height:0;overflow:auto;background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:28px;font:13.5px/1.7 "IBM Plex Mono",ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+pre{position:relative;margin:0;min-height:0;overflow:auto;background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:28px;font:13.5px/1.7 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 mark{background:var(--mark);color:var(--mark-ink);font-weight:600;padding:2px 4px;border-radius:3px}
 @media (max-width:760px){main{height:auto;grid-template-columns:minmax(0,1fr);padding:20px;gap:12px}pre{height:65vh;padding:18px}}
 </style>
